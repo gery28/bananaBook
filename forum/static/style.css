@@ -1,0 +1,115 @@
+body{background-color: #767676;}
+.navbar1{background-color: #1b5240;}
+.text1{color: #feffff;font-size: 18px;}
+.text2{color: #cd5534; text-align: end;font-weight: bold;}
+.text-bold{font-weight: bold;}
+.logo{width: 60px;height: 50px;}
+.button1{max-height: 35px;}
+.box1{max-width: 500px;display: flex; gap: 10px;}
+.box2{background-color: #026ccc; margin-top: 15px;}
+.box3{max-width: 450px;display: flex; gap: 10px;}
+.color-blue{background-color: #026ccc;}
+.homepage-text{margin-left: 30px;}
+.title-text{text-decoration-line: none; color: #feffff; font-size: 18px; font-weight: bold;}
+.create-title-field{max-width: 600px;}
+.textarea-field{max-height: 300px; max-width: 600px;}
+.messenger-body{background-color: #636363;}
+.align-right{text-align: right;}
+
+.form-control-label{font-size: 18px;}
+.bigger-text{font-size: 22px;}
+
+
+
+
+.card-link {
+    text-decoration: none
+}
+
+.card-link>.card:hover {
+    background-color: #027ccc;
+}
+
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.inline-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow-y: auto;
+
+.footer-container {
+   display:grid;
+   grid-template-rows:auto 1fr auto;
+   grid-template-columns:100%;
+   min-height:100vh;
+   min-height:100svh;
+}
+
+.hidden{height: 0px; width: 0px; border: none; padding: 0px;}

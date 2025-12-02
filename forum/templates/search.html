@@ -1,0 +1,20 @@
+{% extends "index.html" %}
+
+
+{% block content  %}
+<form class="form-inline my-2 my-lg-0">
+    <input class="form-control mr-sm-2 col-12 col-md-5 mt-2" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+{% for i in forums %}
+<div class="card box2" style="width: 18rem;">
+    <div class="card-body">
+        <h4 class="card-title text1">{{ i.title }}</h4>
+        <h6 class="card-subtitle mb-2 text-body-secondary">Members: {{ i.members }}</h6>
+        <p class="card-text text2">Posts: {{ i.posts }}</p>
+    </div>
+</div>
+
+{% endfor %}
+
+{% endblock content  %}

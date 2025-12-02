@@ -1,0 +1,73 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="card box2 mt-3 mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ forum.title }}</h5>
+        {%if forum.private%}
+        <h6 class="card-subtitle" style="color: #ff0000;">Private</h6>
+        {% endif %}
+        <p class="card-text">{{ forum.desc }}</p>
+        {% if forum.owner == current_user %}
+        <div>
+            <a class="btn btn-secondary btn-sm mt-1 mb-1"
+               href="{{ url_for('update_forum', forum_id=forum.id) }}">Update</a>
+            <button type="button" class="btn btn-danger btn-sm m-1" data-bs-toggle="modal"
+                    data-bs-target="#deleteModal">Delete
+            </button>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="overflow-auto p-3 mb-3 mb-md-0 mr-md-3 messenger-body d-flex flex-column-reverse footer-container"
+     style="max-height: calc(100vh - 350px);">
+</div>
+<div class="overflow-auto p-3 mb-3 mb-md-0 mr-md-3 messenger-body d-flex flex-column-reverse footer-container"
+     style="max-height: calc(100vh - 400px);">
+    <div style="flex:1;">
+        {% for i in messages %}
+        <div class="bg-secondary mb-1">
+            <h6>{{i.writer.username}}:</h6>
+            {{i.content}}
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+<div class="footer-container mb-1"
+     style="position: fixed; bottom: 0; width: 100%; text-align: center;">
+    <form action="" method="POST">
+        {{ form.hidden_tag() }}
+        <div class="container row">
+            <div class="col-12 col-md-11">
+                {{ form.content(class="form-control form-control-lg") }}
+            </div>
+            <div class="col-12 col-md-1">
+                {{ form.submit(class="btn btn-success") }}
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="deleteModalLabel">Delete the forum?</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-footer" style="flex-wrap: nowrap">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form style="display: inline" action="{{ url_for('delete_forum', forum_id=forum.id) }}"
+                      method="POST">
+                    <input class="btn btn-danger" type="submit" value="Delete">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

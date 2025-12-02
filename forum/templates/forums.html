@@ -1,0 +1,17 @@
+{% extends "index.html" %}
+
+{% block content  %}
+
+{% for i in forums %}
+<a href="{{ url_for('forum', forum_id=i.id) }}" class="card-link">
+    <div class="card box2" style="width: 18rem;">
+        <div class="card-body">
+            <h4 class="card-title text1">{{ i.title }}</h4>
+            <h6 class="card-subtitle mb-2 text-body-secondary">Members: {{ i.members }}</h6>
+            <p class="card-text text2">Posts: {{ i.posts }}</p>
+        </div>
+    </div>
+</a>
+{% endfor %}
+
+{% endblock content  %}
